@@ -10,7 +10,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Laborator8">
+        android:theme="@style/Theme.Laborator8"
+        android:usesCleartextTraffic="true">
 
         <!-- Lab 2-3, pct. 5: noua activitate este lansata la deschiderea aplicatiei -->
         <activity
@@ -34,6 +35,9 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ListaAvioaneActivity" />
         <activity android:name=".WebViewActivity" />
+        <activity
+            android:name=".VremeActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ListaAvioane"
             android:exported="false"

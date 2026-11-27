@@ -67,6 +67,10 @@ public class MainActivity extends AppCompatActivity {
         Button btnListaImagini = findViewById(R.id.btnPozeAvioane);
         btnListaImagini.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ListaAvioane.class)));
+
+        Button btnVreme = findViewById(R.id.btnVreme);
+        btnVreme.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, VremeActivity.class)));
     }
 
 

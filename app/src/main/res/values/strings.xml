@@ -57,6 +57,19 @@
     <string name="poze_avioane">Poze avioane</string>
     <string name="link_lipsa">Link-ul paginii nu este setat</string>
 
+    <string name="vreme">Vremea (AccuWeather)</string>
+    <string name="titlu_vreme">Vremea</string>
+    <string name="hint_oras">Numele orasului (ex: Bucuresti)</string>
+    <string name="cauta_vreme">Cauta vremea</string>
+    <string name="se_incarca">Se incarca...</string>
+    <string name="eroare_oras">Introduceti un oras</string>
+    <string name="oras_negasit">Nu a fost gasit orasul %1$s</string>
+    <string name="eroare_api">Eroare: %1$s</string>
+    <string-array name="optiuni_zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+
     <string-array name="producatori">
         <item>AirBus</item>
         <item>Boeing</item>
