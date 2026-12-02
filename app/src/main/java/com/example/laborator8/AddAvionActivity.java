@@ -126,6 +126,11 @@ public class AddAvionActivity extends AppCompatActivity {
                 swServiciu.isChecked(),
                 ratingBar.getRating());
 
+        // avion nou -> il salvam in baza de date
+        if (pozitieEditata == -1) {
+            MainActivity.database.avionDAO().insertAvion(avion);
+        }
+
         Intent rezultat = new Intent();
         rezultat.putExtra(CHEIE_AVION, avion);           // Parcelable
         rezultat.putExtra(CHEIE_POZITIE, pozitieEditata);

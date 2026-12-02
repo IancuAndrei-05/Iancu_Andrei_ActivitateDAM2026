@@ -4,10 +4,18 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
-
+@Entity(tableName = "Avioane")
 public class Avion implements Parcelable {
 
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    @ColumnInfo(name = "model")
     private String model;
     private String producator;
     private int nrLocuri;
@@ -27,7 +35,9 @@ public class Avion implements Parcelable {
         this.rating = rating;
     }
 
+    @Ignore
     protected Avion(Parcel in) {
+        id = in.readInt();
         model = in.readString();
         producator = in.readString();
         nrLocuri = in.readInt();
@@ -56,6 +66,7 @@ public class Avion implements Parcelable {
 
     @Override
     public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(model);
         dest.writeString(producator);
         dest.writeInt(nrLocuri);
@@ -75,6 +86,9 @@ public class Avion implements Parcelable {
         this.inServiciu = altul.inServiciu;
         this.rating = altul.rating;
     }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
     public String getModel() { return model; }
     public void setModel(String model) { this.model = model; }

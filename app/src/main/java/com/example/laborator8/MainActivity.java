@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.IntentCompat;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 
@@ -20,6 +21,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "CicluViata";
 
     public static final ArrayList<Avion> listaAvioane = new ArrayList<>();
+
+    public static AvionDatabase database;
 
     private TextView tvUltimulAvion;
     private TextView tvNumar;
@@ -46,6 +49,9 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         Insets.padding(this);
         Log.v(TAG, "onCreate - verbose");
+        database=Room.databaseBuilder(this,
+                AvionDatabase.class,
+                "AvionDatabase").allowMainThreadQueries().build();
 
         tvUltimulAvion = findViewById(R.id.tvUltimulAvion);
         tvNumar = findViewById(R.id.tvNumarAvioane);
@@ -63,7 +69,7 @@ public class MainActivity extends AppCompatActivity {
         btnLista.setOnClickListener(v ->
                 startActivity(new Intent(this, ListaAvioaneActivity.class)));
 
-        //buton deschidere noua activitate
+        //buton deschide imagine
         Button btnListaImagini = findViewById(R.id.btnPozeAvioane);
         btnListaImagini.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ListaAvioane.class)));
