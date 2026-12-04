@@ -50,6 +50,9 @@
     <string name="fara_wifi">fara Wi-Fi</string>
     <string name="in_serviciu">IN SERVICIU</string>
     <string name="la_sol">LA SOL</string>
+    <string name="hint_cauta_model">Cauta dupa model</string>
+    <string name="cauta">Cauta</string>
+    <string name="avion_negasit">Nu exista avionul %1$s</string>
 
     <!-- lab8 -->
     <string name="titlu_imagini">Imagini avioane</string>

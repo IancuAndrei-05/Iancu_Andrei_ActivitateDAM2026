@@ -15,5 +15,8 @@ public interface AvionDAO {
     @Query("SELECT * FROM Avioane")
     List<Avion> getAllAvioane();
 
+    @Query("SELECT * FROM Avioane WHERE model = :model LIMIT 1")
+    Avion getAvionDupaModel(String model);
+
 
 }

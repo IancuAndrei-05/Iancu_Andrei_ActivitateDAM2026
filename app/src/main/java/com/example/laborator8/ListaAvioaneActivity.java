@@ -2,6 +2,8 @@ package com.example.laborator8;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -41,6 +43,21 @@ public class ListaAvioaneActivity extends AppCompatActivity {
         Insets.aplica(this);
         setContentView(R.layout.activity_lista_avioane);
         Insets.padding(this);
+
+        avioane.clear();
+        avioane.addAll(MainActivity.database.avionDAO().getAllAvioane());
+
+        EditText etCautaModel = findViewById(R.id.etCautaModel);
+        Button btnCauta = findViewById(R.id.btnCauta);
+        btnCauta.setOnClickListener(v -> {
+            String model = etCautaModel.getText().toString().trim();
+            Avion gasit = MainActivity.database.avionDAO().getAvionDupaModel(model);
+            if (gasit != null) {
+                Toast.makeText(this, "Gasit: " + gasit, Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(this, getString(R.string.avion_negasit, model), Toast.LENGTH_SHORT).show();
+            }
+        });
 
         ListView lv = findViewById(R.id.lvAvioane);
         lv.setEmptyView(findViewById(R.id.tvListaGoala));
