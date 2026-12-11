@@ -20,3 +20,5 @@ public interface AvionDAO {
 
 
 }
+//ce facem azi nu intra - stocare persisenta
+//baze de date si retele intra

@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.IntentCompat;
 
 import java.util.List;
-
+import android.content.SharedPreferences;
 
 public class ListaAvioaneActivity extends AppCompatActivity {
 
@@ -75,12 +75,20 @@ public class ListaAvioaneActivity extends AppCompatActivity {
             lansatorEditare.launch(intent);
         });
 
-        // Click lung: stergere din ListView si din lista (Lab 5)
+        // Click lung
+        //sp
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
-            Avion sters = avioane.remove(position);
-            adapter.notifyDataSetChanged();
-            Toast.makeText(this, "Sters: " + sters.getModel(), Toast.LENGTH_SHORT).show();
+            Avion selectat = avioane.get(position);
+            salveazaFavorit(selectat);
+            Toast.makeText(this, "Adaugat la favorite: " + selectat.getModel(), Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+    private void salveazaFavorit(Avion avion){
+        SharedPreferences sp;
+        sp=getSharedPreferences("favorite",MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+        editor.putString("favorit_"+avion.getId(), avion.toString()); //
+        editor.commit();
     }
 }

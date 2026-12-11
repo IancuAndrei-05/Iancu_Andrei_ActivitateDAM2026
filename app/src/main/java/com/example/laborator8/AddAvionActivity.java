@@ -19,6 +19,13 @@ import androidx.annotation.LayoutRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.IntentCompat;
 
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
 
 public class AddAvionActivity extends AppCompatActivity {
 
@@ -129,6 +136,7 @@ public class AddAvionActivity extends AppCompatActivity {
         // avion nou -> il salvam in baza de date
         if (pozitieEditata == -1) {
             MainActivity.database.avionDAO().insertAvion(avion);
+            salveazaInFisier(avion);
         }
 
         Intent rezultat = new Intent();
@@ -138,4 +146,31 @@ public class AddAvionActivity extends AppCompatActivity {
         Toast.makeText(this, R.string.salvat, Toast.LENGTH_SHORT).show();
         finish();
     }
+    private void salveazaInFisier(Avion avion){
+        try{
+            FileOutputStream fos;
+            fos=openFileOutput("avioane.txt",MODE_APPEND);
+            fos.write((avion.toString()+"\n").getBytes());
+            fos.close();
+        }catch(FileNotFoundException e){
+            e.printStackTrace();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+
+    }
+     public void citesteDinFisier(){
+        try {
+            FileInputStream fis= openFileInput("avioane.txt");
+            InputStreamReader isr=new InputStreamReader(fis);
+            BufferedReader reader = new BufferedReader(isr);
+            String mesaj = reader.readLine();
+            Toast.makeText(this,mesaj,Toast.LENGTH_SHORT).show();
+            fis.close();
+        } catch (FileNotFoundException e){
+            e.printStackTrace();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+     }
 }
